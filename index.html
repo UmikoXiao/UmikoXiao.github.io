@@ -92,7 +92,6 @@ footer{gap:12px;margin:110px 0 0;padding-bottom:48px}
 #viewer{scroll-margin-top:52px}
 #viewer .scene-head h2{font-size:clamp(48px,6.5vw,103px)}
 #viewer .scene-head p{width:97%}
-.stage .still{position:absolute;width:68%;height:53%;object-fit:contain;pointer-events:none}
 @media(max-width:1030px){
 #cv{grid-template-columns:1fr;gap:34px;padding:40px 0 64px}
 #profile{display:flex;align-items:center;gap:24px}#profile img{width:124px}.contact{flex-direction:row;gap:18px;margin-top:12px}.bio{margin:0}
@@ -123,7 +122,6 @@ h1{font-size:19px}.role{font-size:13px;line-height:1.35}.contact{gap:4px 13px;fl
 .stage{padding-top:50px;scroll-margin-top:170px}
 .scene-head h2,#viewer .scene-head h2{font-size:11vw}.scene-head p,#viewer .scene-head p{font-size:14px}
 #viewer .scene-head h2 b{display:block}
-.stage .still{width:85%;height:45%}
 .doi{grid-template-columns:1fr auto;gap:8px 14px;font-size:17px;padding-top:16px}
 .cite-meta{grid-column:1/-1;font-size:12px}.doi .review{font-size:11px;grid-area:1/2}.doi:not([href]) span:nth-child(2){grid-column:1/-1}
 footer{font-size:12px;margin-top:68px}
@@ -131,8 +129,6 @@ footer{font-size:12px;margin-top:68px}
 @media(max-width:415px){.brand{font-size:16px}.brand svg{width:33px}nav{gap:10px}header .wrap{gap:8px}}
 @media(max-width:370px){.brand{font-size:14px;gap:3px}.brand svg{width:28px}nav{gap:7px;font-size:12px}.lang button{min-width:20px}.tools .jump span{display:none}.papers button{font-size:14px}}
 
-#viewer .still{filter:contrast(1.12)}
-.stage .still{width:90%;object-fit:contain}
 #viewer .scene-head p{max-width:96%}
 @media(max-width:760px){
 .stage{padding-top:64px}
@@ -157,6 +153,12 @@ footer{font-size:12px;margin-top:68px}
 .review:before{content:'';width:.49em;height:.49em;border-radius:50%;background:var(--red);flex:none}
 .doi .review{justify-self:end}
 @media(max-width:760px){.doi:not([href]) .cite-meta{grid-column:1}}
+
+#viewer .scene-head :is(p,span){display:none}
+#work-load:not([hidden]){position:absolute;inset:0;z-index:3;display:flex;justify-content:center;align-items:center;background:#fff;pointer-events:none;color:var(--blue);font:600 clamp(15px,1.55vw,20px)/1.4 Arial,sans-serif;gap:13px}
+#work-load::before{content:'';width:1.12em;height:1.12em;border:2px solid var(--blue);border-top-color:var(--red);border-radius:50%;animation:workspin .8s linear infinite}
+@keyframes workspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#work-load::before{animation:none}}
 </style></head><body>
 <header><div class="wrap">
 <a href="#cv" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 54" fill="none" aria-hidden="true">
@@ -208,7 +210,7 @@ footer{font-size:12px;margin-top:68px}
 <div><strong>Thermal Architecture Lab</strong><span data-t="研究助理|Research assistant">Research assistant</span><time>2021 – 2022</time></div></div>
 </div></section>
 <section id="work"><div class="divider"><h2>WORK</h2><span data-t="东营南站|Dongying South Station">Dongying South Station</span></div><div id="viewer" class="stage" tabindex="0" role="button">
-<canvas id="film" width="1920" height="1080"></canvas><img loading="lazy" decoding="async" id="cover" data-src="assets/cover-d6d3a3fb41c4.webp" alt=""><div id="caption"></div></div></section>
+<canvas id="film" width="1920" height="1080"></canvas><img id="cover" alt=""><div id="caption"></div><div id="work-load" role="status" aria-live="polite" hidden><span data-t="正在加载动画…|Loading animation…">Loading animation…</span></div></div></section>
 <section id="research">
 <div class="divider"><h2>RESEARCH</h2><div><a href="#bim">BIM ↓</a><a href="#ubem">UBEM ↓</a></div></div>
 <article id="bim" class="track">
@@ -440,10 +442,10 @@ function draw(s){
  if(i<4&&s>parts[i+1][2]-15&&!modules.has(i+1))loadPart(i+1).catch(console.warn)
  window.notifyFilm?.(s,i,run);return true
 }
-function fail(e){busy=false;pauseFilm();console.error(e);window.filmError?.(e)}
+function fail(e){busy=false;window.filmBusy?.(false);pauseFilm();console.error(e);window.filmError?.(e)}
 function seekFilm(s){
  requested=Math.max(0,Math.min(317.96,Number(s)||0));const i=chapter(requested);base=performance.now()-requested*1000
- if(!i){busy=false;draw(requested);return}
+ if(!i){if(busy)window.filmBusy?.(false);busy=false;draw(requested);return}
  if(!timeline||!modules.get(i)?.w||(i===2&&requested>=119.6&&!modules.get(3)?.w)){
   busy=true;window.filmBusy?.(true)
   const pending=[prepare(i)]
@@ -1710,7 +1712,7 @@ const el=$('study'),play=playStudy
 }
 
 const films=[
- ['AGENT-BASED',' SIMULATION','Moosas skill series for fully automatic modelling, simulation, & assessment'],
+ ['AGENT-BASED',' SIMULATION',''],
  ['CAD','–BEM','从离散设计面中逐层识别房间轮廓与相邻关系。|Recover floor plans and room adjacency from disconnected design surfaces.'],
  ['urban features',' to energy','40 个城市特征，如何关联公共建筑用能？|How do 40 urban features relate to public building energy use?'],
  ['DM–BIM','–BPAM','以知识图谱连接设计表征和多种建筑性能分析模型。|One knowledge graph links design representations to multiple performance models.'],
@@ -1725,17 +1727,10 @@ function setIntro(id,i){
  if(!head){
   head=document.createElement('div');head.className='scene-head'
   head.innerHTML='<h2></h2><p></p><span></span>'
-  if(id==='viewer'){const img=document.createElement('img');img.fetchPriority='low';img.className='still';img.alt='';img.decoding='async';head.append(img)
-    const observer=new IntersectionObserver(entries=>{
-      if(entries.some(e=>e.isIntersecting)){
-        img.src=$('cover').dataset.src;observer.disconnect()
-      }
-    },{rootMargin:'0px 0px 48px'})
-    observer.observe(host)}
   host.append(head)
  }
  head.children[0].innerHTML=first+'<b>'+last+'</b>'
- head.children[1].textContent=T(str)
+ head.children[1].textContent=str?T(str):''
  host.layout=null
 }
 function pose(id,s){
@@ -1746,12 +1741,7 @@ function pose(id,s){
   const w=host.clientWidth,h=host.clientHeight,scale=Math.min(1,w*.94/title.offsetWidth)
   const big=scale*title.offsetHeight,sm=Math.min(scale*.68,(id==='viewer'?(w<610?42:36):(w<610?29:44))/title.offsetHeight)
   const gap=Math.min(w*.025,20)
-  const top=Math.max(8,(h*.44-big-sub.offsetHeight-gap)*.5)
-  const still=head.children[3]
-  if(still){
-   const start=Math.max(h*.41,top+big+gap+sub.offsetHeight+Math.min(w*.04,30))
-   still.style.top=start+'px';still.style.height=Math.max(1,h-start-14)+'px'
-  }
+  const top=id==='viewer'?(h-big)*.5:Math.max(8,(h*.44-big-sub.offsetHeight-gap)*.5)
   host.layout={big,scale,sm,top,y:top+big+gap,bottom:sub.offsetHeight+Math.min(40,w*.065),end:w<610?6:12}
   host.lastPose=null
  }
@@ -1763,7 +1753,7 @@ function pose(id,s){
  sub.style.top=y+'px';rule.style.top=(y+bottom)+'px'
  sub.style.opacity=rule.style.opacity=1-smooth(u*1.75)
  sub.style.transform='translateY('+(-u*40)+'px)'
- if(head.children[3])head.children[3].style.opacity=1-smooth(u*1.6)
+
  const canvas=host.querySelector('canvas')
  canvas.style.opacity=smooth((u-.4)/.6)
  canvas.style.transform='translateY('+(1-u)*18+'px)'
@@ -1895,6 +1885,10 @@ function refreshFilm(s,i,p){
  if(s>=317.96&&!p)armed=false
 }
 window.notifyFilm=refreshFilm
+window.filmBusy=waiting=>{
+ $('work-load').hidden=!waiting
+ film.setAttribute('aria-busy',String(waiting))
+}
 function fallback(t){requested=t;$('cover').src=stills[chapter(t)+(en?5:0)];refreshFilm(t,chapter(t),false)}
 window.filmError=()=>{dead=true;armed=false;pauseFilm();fallback(requested)}
 function resume(){if(loaded&&visible&&!document.hidden&&!wheelFrame&&armed&&!dead)playFilm()}
