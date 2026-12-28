@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 54" fill="none" aria-hidden="true">
+<style>
+.umi-swim{animation:umi-swim 2.4s ease-in-out infinite;transform-origin:48px 28px}
+.umi-wave{animation:umi-wave 2.4s linear infinite}
+.umi-tail{animation:umi-tail 1.2s ease-in-out infinite;transform-origin:22px 34px}
+.umi-paw{animation:umi-paw 1.2s ease-in-out infinite;transform-origin:60px 36px}
+.umi-eyes{animation:umi-blink 5.7s ease-in-out infinite;transform-origin:54px 23px}
+@keyframes umi-swim{0%,100%{transform:translate(-2px,1px) rotate(2deg)}50%{transform:translate(2px,-2px) rotate(-3deg)}}
+@keyframes umi-tail{50%{transform:rotate(18deg)}}
+@keyframes umi-paw{0%,100%{transform:translate(2px,-2px) rotate(-10deg)}60%{transform:translate(-8px,4px) rotate(15deg)}}
+@keyframes umi-wave{to{transform:translateX(-32px)}}
+@keyframes umi-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:reduce){.umi-swim,.umi-wave,.umi-tail,.umi-eyes,.umi-paw{animation:none}}
+</style>
+<defs><clipPath id="umi-sea"><rect x="2" y="29" width="84" height="25" rx="9"/></clipPath></defs>
+<g class="umi-swim" fill="#116ba8">
+<path class="umi-tail" d="M25 36C16 36 9 30 10 24Q11 18 17 20" fill="none" stroke="#116ba8" stroke-width="6" stroke-linecap="round"/>
+<path d="M12 38Q18 24 35 27L37 7Q37 4 40 6L49 13Q54 12 59 13L69 5Q71 4 71 8L73 24Q75 39 57 40Z"/>
+<g class="umi-eyes" fill="white"><ellipse cx="49" cy="23" rx="2.3" ry="3.1"/><ellipse cx="65" cy="23" rx="2.3" ry="3.1"/></g>
+<path d="M54 27Q57 25 60 27L57 30Z" fill="white"/>
+<path class="umi-paw" d="M60 35Q70 31 79 33" fill="none" stroke="#116ba8" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g clip-path="url(#umi-sea)">
+<g class="umi-wave"><path d="M-8 36q8-6 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0V56H-8Z" fill="white" stroke="white" stroke-width="6"/>
+<path d="M-8 37q8-6 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" stroke="#116ba8" stroke-width="4"/></g>
+</g>
+<path d="M25 46q8 5 16 0t16 0" stroke="#e52336" stroke-linecap="round" stroke-width="4"/>
+</svg>
