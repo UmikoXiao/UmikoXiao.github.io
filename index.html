@@ -163,7 +163,8 @@ footer{font-size:12px;margin-top:68px}
 .scene-head{overflow:hidden}
 #research .scene-head .still{position:absolute;width:90%;object-fit:contain;pointer-events:none}
 
-.seek-time{position:absolute;pointer-events:none;z-index:5;bottom:9%;left:50%;transform:translateX(-50%);white-space:pre;color:white;background:var(--blue);padding:6px 12px;border-radius:18px;font:600 13px var(--mono)}
+.seek-direction{position:absolute;pointer-events:none;z-index:5;top:25%;left:50%;transform:translate(-50%,-50%);color:var(--blue);font:700 clamp(24px,5vw,34px)/1 sans-serif;white-space:nowrap;text-shadow:0 0 4px white,0 0 9px white}
+.seek-direction:not([hidden]){display:flex;justify-content:center;align-items:center}
 @media(pointer:coarse) and (max-width:760px){
  .tools .hint{display:inline;margin:0 3px;white-space:nowrap;font-size:10px}
  .tools .label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1986,14 +1987,13 @@ function installControls(el,track,next){
  let drag=null,drawId=0,blockTap=false
  const readTime=()=>track?track.time:requested
  const badge=document.createElement('span')
- badge.className='seek-time';badge.hidden=true;badge.setAttribute('aria-hidden','true')
+ badge.className='seek-direction';badge.hidden=true;badge.setAttribute('aria-hidden','true')
  el.append(badge)
  function renderDrag(){
   drawId=0
   if(!drag?.active)return
   const s=drag.time
   if(track)track.jump(s);else seekFilm(s)
-  badge.textContent=(s>=drag.start?'＋':'−')+Math.abs(s-drag.start).toFixed(1)+'s  ·  '+two(Math.floor(s/60))+':'+two(Math.floor(s%60))
  }
  function finish(){
   if(drag?.active){
@@ -2023,12 +2023,14 @@ function installControls(el,track,next){
    blockTap=true;drag.active=true
    clearTimeout(scrollTimer);scrollUntil=0
    drag.limit=track?track.duration:317.96
-   drag.start=drag.time=readTime()
+   drag.time=readTime()
    if(track)drag.play=track.beginDrag()
    else{drag.play=run;waitWork=false;armed=false;stopRoll();pauseFilm()}
    badge.hidden=false
   }
   if(!dx)return
+  const direction=dx>0?'》》':'《《'
+  if(badge.textContent!==direction)badge.textContent=direction
   const speed=Math.abs(dx)/drag.width*1000/Math.max(8,e.timeStamp-drag.at)
   const gain=1+Math.min(2,speed*.65)
   drag.time=clamp(drag.time+dx/drag.width*(track?Math.min(9,drag.limit*.36):18)*gain,0,drag.limit)
