@@ -159,6 +159,9 @@ footer{font-size:12px;margin-top:68px}
 #work-load::before{content:'';width:1.12em;height:1.12em;border:2px solid var(--blue);border-top-color:var(--red);border-radius:50%;animation:workspin .8s linear infinite}
 @keyframes workspin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#work-load::before{animation:none}}
+
+.scene-head{overflow:hidden}
+#research .scene-head .still{position:absolute;width:90%;object-fit:contain;pointer-events:none}
 </style></head><body>
 <header><div class="wrap">
 <a href="#cv" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 54" fill="none" aria-hidden="true">
@@ -234,9 +237,13 @@ let en=new URLSearchParams(location.search).get('lang')!=='zh'
 const parts=[["Start","技能介绍",0,25],["Parse","资料解析",25,47],["Build","分析建模",72,48],["Simulation","性能模拟",120,94],["Assessment","方案评估",214,104]],subtitles=[[0.4,3.72,"为此，MOOSAS将建筑性能分析工具","MOOSAS turns building performance tools"],[3.76,6.48,"封装成智能体可以调用的技能。","into skills an AI agent can use."],[6.56,10.48,"以东营南站为例，工程师可以这样写提示词","For Dongying South, an engineer might ask"],[10.52,13.32,"请根据设计图纸，建立站房模型","“Build a station model from the drawings."],[13.36,15.72,"模拟采光、通风和能耗","Simulate daylight, airflow and energy."],[15.76,19.04,"比选运行零碳方案，编制专题报告。","Compare net-zero strategies and write a report.”"],[19.12,21.44,"在工程师的提示词引导下","Guided by this brief,"],[21.48,24.64,"整个分析过程由智能体自动完成。","the agent handles the entire analysis."],[25.16,28.2,"工程师指定项目资料所在的文件夹","The engineer selects a project folder."],[28.24,31.88,"智能体自动收集图纸、模型和设计说明。","The agent gathers drawings, models and notes."],[31.96,34.08,"对于扫描件和文件照片","For scans and photographs,"],[34.12,37.64,"智能体通过文字识别，提取项目信息。","OCR extracts the project details."],[37.72,40.0,"根据图名和工程师的标注","Using drawing titles and annotations,"],[40.04,43.96,"智能体从整套图纸中选出各层建筑平面图","the agent selects a plan for each floor,"],[44.0,45.48,"去掉图框和轴网","removes borders and grids,"],[45.52,48.2,"保留墙、门窗和尺寸标注。","and keeps walls, openings and dimensions."],[48.28,50.92,"如果工程师还提供了三维模型","If a 3D model is available,"],[50.96,53.8,"智能体先统一模型的尺度和方向","the agent aligns its scale and orientation,"],[53.84,55.6,"再按标高逐层剖切","cuts sections at each floor level"],[55.64,59.88,"与相应的平面图对照，补充图纸中缺少的信息。","and checks them against the plans to fill gaps."],[59.96,62.68,"站房的钢屋盖投影面积有多大？","How large is the steel roof footprint?"],[62.76,66.44,"图纸中没有标明，智能体还会检索公开资料","If drawings omit it, the agent checks public sources"],[66.48,68.0,"供工程师核对。","for the engineer to verify."],[68.08,71.64,"最后，将图纸、文字和模型分类归档。","Drawings, text and models are then catalogued."],[72.16,74.6,"按照工程师提出的建模要求","Following the modelling brief,"],[74.64,79.32,"智能体先从平面图中提取空间、墙和门窗的轮廓。","the agent traces rooms, walls, doors and windows."],[79.4,83.08,"识别相邻房间的共用墙体和外墙上的门窗","It locates shared walls and exterior openings"],[83.12,86.76,"建立空间、墙和开口之间的对应关系。","and links spaces, walls and openings."],[86.84,91.0,"接着，智能体对各层平面进行尺度和位置校准","Each floor plan is scaled and aligned."],[91.04,93.88,"推算楼层标高，逐层组装。","Floor elevations guide the assembly."],[93.96,96.6,"以楼梯等垂直交通空间为依据","Stairs and other vertical connections"],[96.64,98.48,"对齐上下层的出入口","align entrances across floors."],[98.52,102.8,"再结合立面图，确定各层门窗的位置和高度。","Elevations locate doors and windows in height."],[102.88,106.56,"最后，智能体对照站房的效果图和设计图纸","The agent checks the model against renders and plans,"],[106.6,109.96,"检查并修正幕墙、内部隔断等构件。","correcting curtain walls and partitions."],[110.04,113.12,"根据模拟要求，逐一核对空间边界","It checks each space boundary"],[113.16,116.12,"检查门窗与相邻空间的连接关系","and the spaces connected by each opening."],[116.16,119.64,"自动生成东营南站的建筑性能分析模型。","The station analysis model is ready."],[120.2,122.6,"在MOOSAS自研的BIM体系中","In the MOOSAS BIM framework,"],[122.64,126.4,"同一块幕墙玻璃的透光率和太阳得热系数","one pane has both light transmission and solar gain data"],[126.44,129.44,"可以分别用于采光模拟和能耗模拟。","for daylight and energy analysis respectively."],[129.52,132.76,"工程师在提示词中指定要分析的内容","The engineer specifies the questions."],[132.8,136.92,"智能体就能调用相应的模拟引擎，实现一模多算。","Multiple engines can run on the same model."],[137.0,140.12,"例如，根据屋面接收的太阳辐射量","For example, solar radiation across the roof"],[140.16,142.8,"估算不同部位的光伏发电潜力。","reveals where PV panels would be most productive."],[142.88,145.56,"根据候车层的天然光照度分布","Daylight levels across the waiting hall"],[145.6,148.0,"确定哪些区域可以调暗灯光。","show where lights can be dimmed."],[148.08,150.48,"还可以结合外窗的开启方式","Different window configurations"],[150.52,153.04,"计算各个空间的自然通风量。","determine natural airflow in each space."],[153.12,154.96,"工程师还可以接着问","The engineer can ask another question."],[155.0,157.96,"过渡季，候车厅什么时候开窗","In spring and autumn, when should windows open,"],[158.0,159.68,"什么时候开空调？","and when should air conditioning run?"],[159.76,164.0,"智能体会自动串联多个引擎，进行混合通风模拟。","The agent links engines for mixed-mode analysis."],[164.08,166.72,"先将通风模拟得到的逐时风量","Hourly ventilation rates"],[166.76,168.04,"输入热工模型","feed into a thermal model."],[168.08,170.72,"考虑墙体、楼板的蓄热和放热","Heat storage in walls and slabs"],[170.76,173.12,"计算开窗后室温的变化。","affects indoor temperature after windows open."],[173.2,176.8,"再结合湿度和风速，评价旅客的热舒适性","Humidity and air speed inform passenger comfort."],[176.84,179.96,"比较不同运行方式下的空调用电量。","AC demand is compared across operating modes."],[180.04,182.24,"东营南站的模拟结果表明","At Dongying South, simulations show"],[182.28,185.36,"主大厅有85.1%的面积","that 85.1% of the main hall floor area"],[185.4,188.04,"在全年至少一半的运营时间内","receives at least half its operating hours"],[188.08,191.52,"天然光照度达到或超过300勒克斯。","with daylight at or above 300 lux."],[191.6,194.04,"以过渡季的一个典型日为例","On a typical mild day,"],[194.08,197.28,"在不开空调的情况下，采用智能开窗","smart windows alone, with no AC,"],[197.32,201.2,"大厅室温保持在20至26摄氏度的时间","keep the hall between 20 and 26 °C"],[201.24,203.88,"由0小时增加到14小时。","for 14 hours instead of zero."],[203.96,206.56,"各项能耗中，采暖能耗最高","Heating uses the most energy."],[206.6,208.64,"制冷和照明能耗接近。","Cooling and lighting are close."],[208.72,211.08,"因此，建议优先调试冷热源","Prioritise heating and cooling plant tuning,"],[211.12,213.64,"并根据采光条件分区调光。","then dim lighting by daylight zone."],[214.24,216.36,"为实现站房运行零碳","For net-zero operations,"],[216.4,220.84,"工程师要求智能体比较不同方案的减碳效果和投资。","the agent compares carbon savings and investment."],[220.92,223.92,"智能体先按能源种类汇总各项能耗","It totals energy consumption by source"],[223.96,227.4,"结合相应的排放因子，计算运行碳排放。","and applies the relevant emissions factors."],[227.48,230.44,"按现有设计，智能体可计算站房每年","For the current design, it calculates"],[230.48,233.16,"每平方米排放的二氧化碳。","annual CO₂ emissions per square metre."],[233.24,236.72,"此外，智能体建议设置灯光可调策略。","Lighting levels can also be adjusted."],[236.8,240.16,"客流减少时，可以相应减少新风量。","Less outdoor air is needed at lower occupancy."],[240.24,244.32,"智能体将各项措施组合起来，重新计算能耗。","The combined measures are simulated again."],[244.4,247.52,"站房屋面和雨棚可以用来安装光伏。","The roof and canopies can host solar panels."],[247.6,250.28,"按6.6兆瓦的装机容量计算","With 6.6 MW of installed PV,"],[250.32,254.08,"预计年发电量比站房年用电量多出10万度。","annual generation exceeds demand by 100,000 kWh."],[254.16,256.44,"为什么站房还需要购电？","Why would the station still buy electricity?"],[256.52,260.12,"智能体把发电量和用电量逐小时作了比较。","The agent compares hourly supply and demand."],[260.2,262.36,"夏季晴天，中午发电有余","On clear summer days, noon brings a surplus,"],[262.4,264.96,"到了晚高峰，电又不够用。","but evening peaks create a shortfall."],[265.04,267.76,"利用储能和电动汽车双向充电","Batteries and bidirectional EV charging"],[267.8,270.4,"可以把中午的余电留到晚上用。","can shift excess power into the evening."],[270.48,274.2,"以光伏就地消纳率达到80%为目标","With a target of 80% on-site PV use,"],[274.24,277.28,"智能体进一步比选光伏和储能方案。","the agent compares PV and storage options."],[277.36,279.64,"在7.2兆瓦光伏方案中","With 7.2 MW of PV,"],[279.68,281.96,"配合储能和双向充电桩","storage and bidirectional chargers,"],[282.0,286.04,"外购绿电约占全年用电量的11.4%。","purchased green power covers about 11.4% of demand."],[286.12,290.32,"候车厅分区调光，约3.6年可以收回投资。","Zoned lighting pays back in about 3.6 years."],[290.4,294.52,"18项措施合计增加投资约2850万元","The 18 measures add about CNY 28.5 million."],[294.56,297.12,"静态投资回收期为5.1年。","Simple payback is 5.1 years."],[297.2,300.24,"综合起来，智能体建议落实分区调光和设备调试","Start with zoned dimming and equipment tuning."],[300.28,303.16,"再根据实测负荷确定储能规模。","Then size storage from measured loads."],[303.24,306.0,"最后，智能体按照工程师的要求","Following the engineer’s brief,"],[306.04,309.12,"汇总模拟结果、方案比选和投资测算","the agent combines simulations, options and costs"],[309.16,311.36,"自动编制专题报告初稿。","into a first draft."],[311.44,313.64,"经项目团队复核和深化","The project team reviews and develops it"],[313.68,316.64,"形成《东营南站零碳建筑专题研究》。","into the Dongying South net-zero study."]],lex=[{"建筑性能分析技能体系":"Building performance analysis","资料解析":"Input parsing","分析建模":"Model building","性能模拟":"Simulation","方案评估":"Assessment","智能体":"Agent"},{"东营南站":"Dongying South","项目资料":"Project files","津潍高铁":"Jinan–Weifang HSR","站房工程":"Station building","已归档":"Filed","扫描件":"Scan","建筑平面":"Floor plan","参考模型":"Reference model","站房":"Station","设计效果图":"Rendering","施工图设计说明":"Design notes","文字提取":"OCR","工程名称":"Project","新建津潍铁路东营南站站房及相关工程":"Dongying South Railway Station","建设地点":"Location","东营市域中部":"Central Dongying","城区西南侧":"Southwest district","站场规模":"Capacity","台":" platforms","线":" tracks","清理示意":"Clean-up","图框":"Border","轴网":"Grid","墙体":"Walls","门扇开启方向":"Door swing","尺寸标注":"Dimensions","三维参考模型":"3D reference","映射示意":"Mapping","统一标高单位":"Align elevations","原始模型与分层图纸对应":"Match plans to model","供分析模型重建参考":"Reconstruction reference","分层图纸":"Floor plans","钢屋盖投影面积":"Roof footprint","证据不足":"Unverified","万平方米":" × 10⁴ m²","公开资料":"Public sources","待核对":"Verify","钢屋盖":"Steel roof","中国中铁":"CREC","津潍高铁东营南站站房":"Dongying South Station","主体钢结构施工收官":"Steel frame complete"},{"东营南站":"Dongying South","空间拓扑":"Topology","房间":"Room","共墙":"Party wall","外窗":"Window","共用墙体":"Shared wall","外墙":"Envelope","设计效果图叠合":"Render overlay","玻璃幕墙":"Curtain wall","外侧肋架":"Outer ribs","立面图":"Elevation","幕墙下沿修正":"Adjust sill","演示":"Demo","幕墙下沿":"Sill","梭形天窗":"Skylight","展示模型":"View model"},{"制冷":"Cooling","采暖":"Heating","照明":"Lights","电梯":"Lifts","其他设备":"Other","东营南站":"Dongying South","模型与计算绑定核查":"Model check","高架候车厅":"Waiting hall","零碳建筑专题研究":"Zero-carbon study","无法读取站房模型":"Model unavailable","站房图层校验失败":"Layer mismatch","请在启用":"Enable","和图形加速的":" and GPU in ","或":" or ","中打开此文件":" to view","显存不足":"GPU memory low","请使用标准画质打开":"Use standard quality","低":"Low","高":"High","及构件参数":" & properties","空间模型":"Spaces","入口玻璃":"Entry glazing","同一构件":"Same pane","透光":"Light","得热":"Heat","候车空间":"Waiting hall","侧窗":"Window","屋面":"Roof","采光":"Daylight","通风":"Airflow","能耗":"Energy","采光与通风":"Daylight & air","屋面辐射示意":"Solar exposure","分区调光":"Dimming","窗侧":"Window","座区":"Seats","走道":"Aisle","照度分布示意":"Illuminance","外窗进风示意":"Air inlet","混合通风":"Mixed mode","开窗通风":"Windows","空调辅助":"AC assist","空气交换":"Airflow","蓄热与放热":"Thermal mass","室温变化":"Indoor temp.","热舒适":"Comfort","空调用电":"AC use","逐时通风量":"Hourly flow","楼板放热":"Slab heat","温度变化示意":"Temperature","室外":"Outside","室内":"Inside","旅客热舒适":"Comfort","温度":"Temp.","湿度与气流":"RH & air speed","运行方案比选":"Operations","方案":"Option ","空调用电趋势示意":"AC demand","项目评估数据":"Project data","主大厅":"Main hall","天然光照度达到":"Daylight ≥ ","全年运营时间占比":"Operating hours","采光分布示意":"Daylight map","高架候车层":"Waiting level","主大厅室温":"Hall temperature","典型日":"Sample day","无空调":"AC off","智能开窗":"Smart vent","近闭窗":"Closed","小时":" h","单位面积能耗":"Energy intensity","冷热源调试":"HVAC tuning"},{"制冷":"Cooling","采暖":"Heating","照明":"Lights","电梯":"Lifts","其他设备":"Other","无法读取站房模型":"Model unavailable","站房图层校验失败":"Layer mismatch","请在启用":"Enable","和图形加速的":" and GPU in ","或":" or ","中打开此文件":" to view","显存不足":"GPU memory low","请使用标准画质打开":"Use standard quality","单位面积能耗":"Energy intensity","冷热源调试":"HVAC tuning","分区调光":"Dimming","运行零碳目标":"Net-zero operation","排放因子":"CO₂ factor","运行碳排放强度":"Operational carbon","年":"yr","净排放目标":"Net target","现有设计":"Current","窗侧调暗":"Dim perimeter","窗侧":"Window","座区":"Seats","走道":"Aisle","客流变化":"Occupancy","按需送风":"Demand air","同一工况":"Same inputs","组合复算":"Rerun","屋面光伏":"Roof PV","屋面":"Roof","雨棚合计":"canopies","全年电量":"Annual energy","万度":" × 10⁴ kWh","发电":"Supply","用电":"Demand","年发电盈余":"Surplus","夏季晴天典型日":"Clear summer day","光伏发电":"PV output","站房用电":"Demand","午间余电":"Surplus","晚峰缺口":"Deficit","固定储能":"Battery","双向充电":"V2G","晚峰回供":"Discharge","调度示意":"Dispatch","个":" units","光伏":"PV","储能":"Battery","双向桩":"V2G","光伏就地消纳目标":"Self-use target ","全年用电":"Demand ","本地绿电":"On-site ","外购绿电":"Imported ","外购占比":"Imports","候车厅采光调光":"Hall dimming","增量投资":"Cost","元":"CNY","年节费":"Savings","回收期":"Payback","自然通风联锁":"Free cooling","排风热回收":"Heat recovery","按需新风与分区控制":"Demand controls","变频高效末端":"Variable speed","智慧环控与分区运行":"Smart zoning","措施节选":"Measures","项措施合计":" measures","综合方案增量投资":"Added investment","约":"≈","万元":" × 10⁴ CNY","折合约":"≈","静态回收期":"Payback","分区调光与设备调试":"Tuning & dimming","实测负荷":"Metered demand","确定储能规模":"Size storage","智能体编制初稿":"Agent draft","项目团队复核深化":"Team review","逐时供需":"Hourly balance","方案比选":"Scenarios","成本效益":"Economics","实施建议":"Next steps","东营南站零碳建筑专题研究":"Dongying South · Net Zero","清华大学建筑学院":"Tsinghua Architecture"}],times64="assets/timing-a225c7a01303.bin",mods=["assets/stage0-e7091fc11b83.bin","assets/stage1-50b7cbd0521c.bin","assets/stage2-4d6a2feb23fb.bin","assets/stage3-0715d68e0652.bin","assets/stage4-cea588e3e2a9.bin"],images={"299432007006":"assets/sheet-2f6dbca59191.webp","4d75cb39ab98":"assets/sheet-ee53ea5fc794.webp","8c6b12ec3d23":"assets/sheet-bc3b6cfbca09.webp","8e175377d36b":"assets/sheet-b1ecd137308c.webp","95ce39306fad":"assets/sheet-754e67950962.webp","b2754602bf3b":"assets/sheet-9df29bc5e86f.webp","d3bfbb41856e":"assets/sheet-fd7a1d0c372e.webp","d3c2e41010ec":"assets/sheet-a85c27b87cd3.webp"},mesh64="assets/station-376bcb495ea3.bin";
 const film=document.getElementById('film'),ctx=film.getContext('2d',{alpha:false}),modules=new Map(),decoder=new TextDecoder()
 async function unzip(code){
- const res=await fetch(code)
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),65000)
+ let b
+ try{
+ const res=await fetch(code,{signal:controller.signal})
  if(!res.ok)throw Error('Asset '+res.status+' '+code)
- const b=await res.arrayBuffer()
+ b=await res.arrayBuffer()
+ }finally{clearTimeout(timeout)}
  return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
 }
 async function model(){
@@ -414,7 +421,11 @@ function prepare(i){
  return Promise.all([clockTask,loadPart(i)])
 }
 function warmStation(){
- if(!modules.has(1)&&chapter(requested)<=1)prepare(1).catch(console.warn)
+ checkGraphics()
+ if(useClips){if(run&&!chapter(requested))getClip(1);return}
+ if(!modules.has(1)&&chapter(requested)<=1)prepare(1).catch(e=>{
+  if(!useClips&&!chapter(requested))switchPlayer(e)
+ })
 }
 const nearWork=new IntersectionObserver(entries=>{
  if(entries.some(e=>e.isIntersecting)){nearWork.disconnect();warmStation()}
@@ -442,30 +453,155 @@ function draw(s){
  if(i<4&&s>parts[i+1][2]-15&&!modules.has(i+1))loadPart(i+1).catch(console.warn)
  window.notifyFilm?.(s,i,run);return true
 }
-function fail(e){busy=false;window.filmBusy?.(false);pauseFilm();console.error(e);window.filmError?.(e)}
-function seekFilm(s){
- requested=Math.max(0,Math.min(317.96,Number(s)||0));const i=chapter(requested);base=performance.now()-requested*1000
- if(!i){if(busy)window.filmBusy?.(false);busy=false;draw(requested);return}
- if(!timeline||!modules.get(i)?.w||(i===2&&requested>=119.6&&!modules.get(3)?.w)){
-  busy=true;window.filmBusy?.(true)
-  const pending=[prepare(i)]
-  if(i===2&&requested>=119.6)pending.push(loadPart(3))
-  Promise.all(pending).then(()=>{if(chapter(requested)===i&&busy){busy=false;window.filmBusy?.(false);seekFilm(requested)}else trimParts(chapter(requested))}).catch(e=>{if(chapter(requested)===i)fail(e)});return
+// Render from the same timeline on devices without usable GPU contexts.
+let useClips=typeof DecompressionStream!=='function',checked=false,clip=null,clipKey='',seq=0
+function checkGraphics(){
+ if(checked||useClips)return
+ checked=true
+ try{
+  for(const kind of ['webgl2','webgl']){
+   const gl=document.createElement('canvas').getContext(kind)
+   if(!gl){useClips=true;break}
+   gl.getExtension('WEBGL_lose_context')?.loseContext()
+  }
+ }catch{useClips=true}
+}
+function waiting(value){
+ if(busy===value)return
+ busy=value;window.filmBusy?.(value)
+}
+function releaseClip(){
+ const v=clip;clip=null;clipKey=''
+ if(v){if(v.objectURL)URL.revokeObjectURL(v.objectURL);v.pause();v.removeAttribute('src');v.load()}
+}
+function getClip(i){
+ const key=(en?'en':'zh')+'-'+i
+ if(key===clipKey)return clip
+ releaseClip()
+ const v=clip=document.createElement('video')
+ clipKey=key
+ v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto'
+ v.src='assets/compat-'+key+'.mp4'
+ v.onwaiting=()=>{if(v===clip&&run&&chapter(requested)===i)waiting(true)}
+ v.onerror=()=>{if(v===clip&&chapter(requested)===i)fail(Error('Video '+key))}
+ return v
+}
+function showClip(v,i,s){
+ if(v!==clip||v.seeking||v.readyState<2)return
+ ctx.drawImage(v,0,0,film.width,film.height)
+ rendered=requested=s;waiting(false)
+ window.notifyFilm?.(s,i,run)
+}
+function startClip(v){
+ if(!v||!run||!v.paused)return
+ v.play().catch(e=>{
+  if(v!==clip||e.name==='AbortError')return
+  if(e.name==='NotAllowedError'){waiting(false);pauseFilm();armed=false}
+  else fail(e)
+ })
+}
+function seekClip(i,s){
+ const v=getClip(i),ticket=seq
+ waiting(true)
+ const paint=()=>{
+  if(v!==clip||ticket!==seq||v.seeking||v.readyState<2||v.pendingBlob)return
+  v.onseeked=v.onloadeddata=v.oncanplay=null
+  showClip(v,i,s)
+  startClip(v)
  }
- if(busy){busy=false;window.filmBusy?.(false)}
- try{draw(requested)}catch(e){fail(e)}
+ v.onseeked=v.onloadeddata=v.oncanplay=paint
+ const set=()=>{
+  if(ticket!==seq||v!==clip)return
+  const t=Math.min(v.duration-.04,Math.max(0,s-parts[i][2]))
+  // Some static servers return 200 for byte-range requests. Use a local
+  // object URL only if such a stream actually needs random access.
+  if(t>.05&&!v.objectURL&&(!v.seekable.length||v.seekable.end(0)<t)){
+   if(!v.pendingBlob){
+    v.pendingBlob=true
+    const source=v.src
+    v.removeAttribute('src');v.load()
+    fetch(source).then(r=>{if(!r.ok)throw Error('clip '+r.status);return r.blob()}).then(data=>{
+     if(v!==clip)return
+     v.objectURL=URL.createObjectURL(data)
+     v.src=v.objectURL;v.pendingBlob=false
+    }).catch(e=>{if(v===clip)fail(e)})
+   }
+   return
+  }
+  if(Math.abs(v.currentTime-t)>.01)v.currentTime=t
+  paint()
+ }
+ v.onloadedmetadata=set
+ if(v.error)fail(Error('Video unavailable'))
+ else if(v.readyState>=1)set()
+}
+function switchPlayer(e){
+ if(useClips)return fail(e)
+ console.warn('Using recorded station frames',e.message)
+ useClips=true
+ for(const m of modules.values()){m.w?.releaseGPU?.();m.frame.remove()}
+ modules.clear()
+ window.stationBytes=null
+ seekFilm(requested)
+}
+function fail(e){
+ ++seq;waiting(false);pauseFilm();releaseClip();console.warn(e);window.filmError?.(e)
+}
+function seekFilm(s){
+ const ticket=++seq
+ requested=Math.max(0,Math.min(317.96,Number(s)||0))
+ const i=chapter(requested)
+ base=performance.now()-requested*1000
+ if(!i){clip?.pause();waiting(false);draw(requested);return}
+ checkGraphics()
+ if(useClips)return seekClip(i,requested)
+ const cross=i===2&&requested>=119.6
+ if(!timeline||!modules.get(i)?.w||(cross&&!modules.get(3)?.w)){
+  waiting(true)
+  const pending=[prepare(i)]
+  if(cross)pending.push(loadPart(3))
+  Promise.all(pending).then(()=>{
+   if(ticket===seq&&!useClips)seekFilm(requested)
+  }).catch(e=>{if(ticket===seq&&!useClips)switchPlayer(e)})
+  return
+ }
+ waiting(false)
+ try{draw(requested)}catch(e){switchPlayer(e)}
 }
 function loopFilm(now){
  if(!run)return
- if(!busy){
-  let t=Math.min(317.96,Math.max(0,Math.floor((now-base)/40)/25))
-  if(t!==rendered){if(chapter(t)&&(!timeline||!modules.get(chapter(t))?.w))seekFilm(t);else try{requested=t;draw(t)}catch(e){fail(e);return}}
+ const i=chapter(requested)
+ if(useClips&&i){
+  const v=clip
+  if(v?.ended){
+   if(i===4){rendered=requested=317.96;pauseFilm();return}
+   seekFilm(parts[i+1][2])
+  }else if(v&&!v.paused&&!v.seeking&&v.readyState>=2){
+   showClip(v,i,Math.min(parts[i][2]+v.currentTime,parts[i][2]+parts[i][3]-.04))
+  }
+ }else if(!busy){
+  const t=Math.min(317.96,Math.max(0,Math.floor((now-base)/40)/25))
+  if(t!==rendered){
+   if(chapter(t)!==i||i===2&&t>=119.6&&!modules.get(3)?.w)seekFilm(t)
+   else try{requested=t;draw(t)}catch(e){switchPlayer(e)}
+  }
   if(t>=317.96){pauseFilm();return}
  }
+ if(run)token=requestAnimationFrame(loopFilm)
+}
+function pauseFilm(){
+ run=false;clip?.pause();cancelAnimationFrame(token)
+ window.notifyFilm?.(requested,chapter(requested),false)
+}
+function playFilm(){
+ if(run)return
+ if(requested>=317.96)seekFilm(0)
+ run=true
+ if(!chapter(requested))warmStation()
+ else if(useClips&&!busy)startClip(clip)
+ base=performance.now()-requested*1000
  token=requestAnimationFrame(loopFilm)
 }
-function pauseFilm(){run=false;cancelAnimationFrame(token);window.notifyFilm?.(requested,chapter(requested),false)}
-function playFilm(){if(run)return;if(requested>=317.96)seekFilm(0);run=true;if(!chapter(requested))warmStation();base=performance.now()-requested*1000;token=requestAnimationFrame(loopFilm)}
 const ready=Promise.resolve()
 window.MOOSAS={ready,canvas:film,chapters:parts,duration:318,fps:25,play:playFilm,pause:pauseFilm,seek:seekFilm,draw,setLanguage(v){en=v;seekFilm(requested)},getState:()=>({time:requested,playing:run,busy}),dispose(){pauseFilm();for(let e of modules.values())e.frame.remove();modules.clear();window.stationBytes=modelTask=null}}
 
@@ -1742,6 +1878,11 @@ function pose(id,s){
   const big=scale*title.offsetHeight,sm=Math.min(scale*.68,(id==='viewer'?(w<610?42:36):(w<610?29:44))/title.offsetHeight)
   const gap=Math.min(w*.025,20)
   const top=id==='viewer'?(h-big)*.5:Math.max(8,(h*.44-big-sub.offsetHeight-gap)*.5)
+  const preview=head.querySelector('.still')
+  if(preview){
+   const start=Math.max(h*.41,top+big+gap+sub.offsetHeight+Math.min(w*.04,30))
+   preview.style.top=start+'px';preview.style.height=Math.max(1,h-start-14)+'px'
+  }
   host.layout={big,scale,sm,top,y:top+big+gap,bottom:sub.offsetHeight+Math.min(40,w*.065),end:w<610?6:12}
   host.lastPose=null
  }
@@ -1754,6 +1895,8 @@ function pose(id,s){
  sub.style.opacity=rule.style.opacity=1-smooth(u*1.75)
  sub.style.transform='translateY('+(-u*40)+'px)'
 
+ const preview=head.querySelector('.still')
+ if(preview)preview.style.opacity=1-smooth(u*1.6)
  const canvas=host.querySelector('canvas')
  canvas.style.opacity=smooth((u-.4)/.6)
  canvas.style.transform='translateY('+(1-u)*18+'px)'
