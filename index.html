@@ -162,6 +162,13 @@ footer{font-size:12px;margin-top:68px}
 
 .scene-head{overflow:hidden}
 #research .scene-head .still{position:absolute;width:90%;object-fit:contain;pointer-events:none}
+
+.seek-time{position:absolute;pointer-events:none;z-index:5;bottom:9%;left:50%;transform:translateX(-50%);white-space:pre;color:white;background:var(--blue);padding:6px 12px;border-radius:18px;font:600 13px var(--mono)}
+@media(pointer:coarse) and (max-width:760px){
+ .tools .hint{display:inline;margin:0 3px;white-space:nowrap;font-size:10px}
+ .tools .label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tools .jump span{display:none}
+}
 </style></head><body>
 <header><div class="wrap">
 <a href="#cv" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 54" fill="none" aria-hidden="true">
@@ -1839,7 +1846,14 @@ const el=$('study'),play=playStudy
   else if(e.intersectionRatio>=.55)seen=true
   autoStudy()
  },{threshold:[0,.15,.55]}).observe(el)
- return {id,ids,get scene(){return scene},play:playStudy,step(d){
+ return {id,ids,get duration(){return lengthS},
+ beginDrag(){
+  const playing=auto
+  stopStudyRoll();waitResearch=false;auto=false;autoStudy()
+  return playing
+ },
+ endDrag(playing){auto=playing;autoStudy()},
+ get scene(){return scene},play:playStudy,step(d){
   stopStudyRoll();waitResearch=false
   let n=clamp(scene+d,0,4)
   jump(n===0?Math.min(4.5,starts[1]*.6):starts[n]+(starts[n+1]-starts[n])*.38);autoStudy()
@@ -1961,7 +1975,7 @@ function installControls(el,track,next){
   if(langKey!==en){
    langKey=en
    for(const [b,s] of actions)b.title=T(s)
-   hint.textContent=T('滚轮快进或倒退|Scroll to seek')
+   hint.textContent=matchMedia('(pointer:coarse)').matches?T('左右滑动|↔ Swipe'):T('滚轮快进或倒退|Scroll to seek')
    jump.title=next==='cv'?T('回到顶部|Back to top'):T('跳至下一节|Next section')
    jump.innerHTML='<span>'+(next==='cv'?T('回到顶部|Top'):T('跳过|Skip'))+'</span>'+icon('down');if(next==='cv')jump.lastElementChild.style.transform='rotate(180deg)'
   }
@@ -1969,24 +1983,70 @@ function installControls(el,track,next){
   toggleButton.title=T(playing?'暂停|Pause':'播放|Play')
   label.textContent=track?T(narration[track.index][n]):parts[n][en?0:1]
  }
- let origin,downAt,lastGesture=-1000
+ let drag=null,drawId=0,blockTap=false
+ const readTime=()=>track?track.time:requested
+ const badge=document.createElement('span')
+ badge.className='seek-time';badge.hidden=true;badge.setAttribute('aria-hidden','true')
+ el.append(badge)
+ function renderDrag(){
+  drawId=0
+  if(!drag?.active)return
+  const s=drag.time
+  if(track)track.jump(s);else seekFilm(s)
+  badge.textContent=(s>=drag.start?'＋':'−')+Math.abs(s-drag.start).toFixed(1)+'s  ·  '+two(Math.floor(s/60))+':'+two(Math.floor(s%60))
+ }
+ function finish(){
+  if(drag?.active){
+   if(drawId){cancelAnimationFrame(drawId);renderDrag()}
+   badge.hidden=true
+   const play=drag.play&&drag.time>0&&drag.time<drag.limit
+   if(track)track.endDrag(play)
+   else{armed=play;resume()}
+  }
+  drag=null
+ }
  el.addEventListener('click',e=>{
-  if(e.sourceCapabilities?.firesTouchEvents&&performance.now()-lastGesture<600){
-   e.preventDefault();e.stopImmediatePropagation()
-  }
+  if(blockTap&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
  },true)
- el.addEventListener('touchcancel',()=>{origin=null},{passive:true})
- el.addEventListener('touchstart',e=>{origin=e.touches.length===1?e.touches[0]:null;downAt=performance.now()},{passive:true})
- el.addEventListener('touchend',e=>{
-  if(!origin)return
-  const a=e.changedTouches[0],dx=a.clientX-origin.clientX,dy=a.clientY-origin.clientY
-  origin=null
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*2){
-   lastGesture=performance.now();if(e.cancelable)e.preventDefault();clearTimeout(scrollTimer);step(dx<0?1:-1)
-  }else if(Math.hypot(dx,dy)<12&&performance.now()-downAt<520){
-   lastGesture=performance.now();if(e.cancelable)e.preventDefault();clearTimeout(scrollTimer);track?track.play():toggle()
+ el.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary){finish();return}
+  blockTap=false
+  if(e.pointerType!=='touch'||(!track&&(!loaded||dead)))return
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,at:e.timeStamp,width:Math.max(1,el.clientWidth)}
+ })
+ function move(e){
+  if(!drag||drag.id!==e.pointerId)return
+  const dx=drag.x-e.clientX,dy=drag.y-e.clientY
+  if(!drag.active){
+   if(Math.hypot(dx,dy)<9)return
+   if(Math.abs(dx)<1.35*Math.abs(dy)){drag=null;return}
+   blockTap=true;drag.active=true
+   clearTimeout(scrollTimer);scrollUntil=0
+   drag.limit=track?track.duration:317.96
+   drag.start=drag.time=readTime()
+   if(track)drag.play=track.beginDrag()
+   else{drag.play=run;waitWork=false;armed=false;stopRoll();pauseFilm()}
+   badge.hidden=false
   }
- },{passive:false})
+  if(!dx)return
+  const speed=Math.abs(dx)/drag.width*1000/Math.max(8,e.timeStamp-drag.at)
+  const gain=1+Math.min(2,speed*.65)
+  drag.time=clamp(drag.time+dx/drag.width*(track?Math.min(9,drag.limit*.36):18)*gain,0,drag.limit)
+  drag.x=e.clientX;drag.at=e.timeStamp
+  if(!drawId)drawId=requestAnimationFrame(renderDrag)
+ }
+ el.addEventListener('pointermove',move)
+ el.addEventListener('pointerup',e=>{
+  if(drag?.id!==e.pointerId)return
+  move(e)
+  const tap=drag&&!drag.active&&e.timeStamp-drag.at<520
+  finish()
+  if(tap){
+   blockTap=true;clearTimeout(scrollTimer);scrollUntil=0
+   track?track.play():toggle()
+  }
+ })
+ for(const event of ['pointercancel','lostpointercapture'])el.addEventListener(event,e=>{if(drag?.id===e.pointerId)finish()})
  controls.set(el.id,sync)
 }
 let armed=false,visible=false,loaded=false,dead=false,cc=false,skip=false,wheelFrame=0,delta=0,lastInput=0,target=0,prevWheel=0
